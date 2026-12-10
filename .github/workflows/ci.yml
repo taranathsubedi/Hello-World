@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: README exists
-        run: test -s README
+        run: test -s README.md
       - name: Shell scripts parse and run
         run: |
           shopt -s nullglob
