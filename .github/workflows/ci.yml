@@ -1,0 +1,19 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  ci-green:
+    name: CI green
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: README exists
+        run: test -s README
+      - name: Shell scripts parse and run
+        run: |
+          shopt -s nullglob
+          for f in *.sh; do bash -n "$f"; bash "$f"; done
